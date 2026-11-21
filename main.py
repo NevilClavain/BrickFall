@@ -13,8 +13,8 @@ screen = pg.display.set_mode((WIDTH, HEIGHT))
 
 #fond
 try:
-    fond = pygame.image.load("resources/3d-fantasy-scene.jpg")
-    fond = pygame.transform.scale(fond, (WIDTH, HEIGHT))
+    background = pygame.image.load("resources/3d-fantasy-scene.jpg")
+    background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 except pygame.error as e:
   pygame.quit()
   sys.exit()
@@ -29,7 +29,7 @@ while running:
     if keys[pg.K_ESCAPE]:
         running = False
 
-    screen.blit(fond, (0, 0))
+    screen.blit(background, (0, 0))
     pg.display.flip()
 
 pg.quit()
