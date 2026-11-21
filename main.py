@@ -1,9 +1,23 @@
 import pygame as pg
+import os
+import sys
+import pygame
+
+
 
 pg.init()
-
+#fenetre
 WIDTH, HEIGHT = 1000, 700
 screen = pg.display.set_mode((WIDTH, HEIGHT))
+
+
+#fond
+try:
+    fond = pygame.image.load("resources/3d-fantasy-scene.jpg")
+    fond = pygame.transform.scale(fond, (WIDTH, HEIGHT))
+except pygame.error as e:
+  pygame.quit()
+  sys.exit()
 
 running = True
 while running:
@@ -15,6 +29,8 @@ while running:
     if keys[pg.K_ESCAPE]:
         running = False
 
+    screen.blit(fond, (0, 0))
     pg.display.flip()
 
 pg.quit()
+
