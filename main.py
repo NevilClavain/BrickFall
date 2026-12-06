@@ -5,22 +5,31 @@ import pygame
 
 from sprite import Sprite
 
-GREEN = (0, 255, 0)
+# constantes
 
-pg.init()
+GREEN = (0, 255, 0)
 
 #dimensions fenetre
 WIDTH, HEIGHT = 1000, 700
+
+FPS = 60
+
+pg.init()
+
 screen = pg.display.set_mode((WIDTH, HEIGHT))
+
+# Police
+font = pygame.font.SysFont("Arial", 18)
+
+# timing
+clock = pygame.time.Clock()
 
 #dimension raquette joueur
 racket_width, racket_height = 135, 35
 
 #position de depart raquette joueur
 racket_x = 500
-racket_y = 950
-
-
+racket_y = 600
 
 
 try:
@@ -30,14 +39,13 @@ try:
     background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 
     # creation raquette joueur
-    racket_sprite_2 = Sprite(0, 0, racket_width, racket_height, pg.image.load("resources/racket.bmp"))
+    racket_sprite_2 = Sprite(racket_x, racket_y, racket_width, racket_height, pg.image.load("resources/racket.bmp"))
     racket_sprite_2.get_surface().set_colorkey(GREEN)
 
 
 except pygame.error as e:
     pygame.quit()
     sys.exit()
-
 
 
 running = True
@@ -50,9 +58,16 @@ while running:
     if keys[pg.K_ESCAPE]:
         running = False
 
+    clock.tick(FPS)
+
     screen.blit(background, (0, 0))
 
     racket_sprite_2.draw(screen)
+
+    real_fps = clock.get_fps()
+    fps_text = font.render(f"FPS : {real_fps:.1f}", True, (255, 255, 255))
+    screen.blit(fps_text, (10, 10))
+
 
     pg.display.flip()
 
