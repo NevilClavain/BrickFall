@@ -9,7 +9,6 @@ from sprite import Sprite
 
 GREEN = (0, 255, 0)
 
-#dimensions fenetre
 WIDTH, HEIGHT = 1000, 700
 
 FPS = 60
@@ -27,7 +26,6 @@ clock = pygame.time.Clock()
 #dimension raquette joueur
 racket_width, racket_height = 135, 35
 
-#position de depart raquette joueur
 racket_x = 500
 racket_y = 600
 
