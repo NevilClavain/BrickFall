@@ -9,16 +9,14 @@ GREEN = (0, 255, 0)
 
 pg.init()
 
-#dimensions fenetre
 WIDTH, HEIGHT = 1000, 700
 screen = pg.display.set_mode((WIDTH, HEIGHT))
 
 #dimension raquette joueur
 racket_width, racket_height = 135, 35
 
-#position de depart raquette joueur
 racket_x = 500
-racket_y = 950
+racket_y = 600
 
 
 
@@ -30,7 +28,7 @@ try:
     background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 
     # creation raquette joueur
-    racket_sprite_2 = Sprite(0, 0, racket_width, racket_height, pg.image.load("resources/racket.bmp"))
+    racket_sprite_2 = Sprite(racket_x, racket_y, racket_width, racket_height, pg.image.load("resources/racket.bmp"))
     racket_sprite_2.get_surface().set_colorkey(GREEN)
 
 
